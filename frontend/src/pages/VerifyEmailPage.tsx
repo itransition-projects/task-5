@@ -47,13 +47,15 @@ export function VerifyEmailPage() {
   }, [token])
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background p-4">
+    <main className="flex min-h-dvh items-center justify-center bg-background p-4 sm:p-6">
       <Card className="w-full max-w-md border-border shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-xl">Email verification</CardTitle>
+        <CardHeader className="p-6 pb-4 sm:p-8 sm:pb-4">
+          <CardTitle className="text-2xl font-semibold tracking-tight">
+            Email verification
+          </CardTitle>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="px-6 pb-6 sm:px-8">
           {state === 'loading' && (
             <p className="text-sm text-muted-foreground">{message}</p>
           )}
@@ -71,10 +73,11 @@ export function VerifyEmailPage() {
           )}
         </CardContent>
 
-        <CardFooter>
+        <CardFooter className="px-6 pb-6 sm:px-8 sm:pb-8">
           <Button
             variant="outline"
-            className="w-full"
+            size="lg"
+            className="w-full text-[15px]"
             render={<Link to={isAuthenticated ? '/users' : '/login'} />}
           >
             {isAuthenticated ? 'Back to users' : 'Go to sign in'}

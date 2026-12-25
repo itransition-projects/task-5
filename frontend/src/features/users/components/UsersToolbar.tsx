@@ -58,7 +58,7 @@ export function UsersToolbar({
     : 'No unverified users to delete'
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-3 shadow-xs">
+    <div className="flex flex-col gap-2.5 rounded-xl border bg-card p-2.5 shadow-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:p-3">
       <div className="flex flex-wrap items-center gap-2.5">
         <Tooltip>
           <TooltipTrigger
@@ -144,7 +144,7 @@ export function UsersToolbar({
         </Tooltip>
       </div>
 
-      <span className="px-2 text-sm font-medium text-muted-foreground tabular-nums">
+      <span className="px-1 text-xs font-medium text-muted-foreground tabular-nums sm:px-2 sm:text-sm">
         {hasSelection ? `${selectedCount} selected` : 'No users selected'}
       </span>
     </div>

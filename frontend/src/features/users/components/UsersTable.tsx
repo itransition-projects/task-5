@@ -30,7 +30,7 @@ function formatDate(iso: string | null): string {
 function StatusBadge({ status }: { status: UserStatus }) {
   const normalized = status.toLowerCase()
   const baseClass =
-    'w-28 justify-center gap-2 py-1 text-sm font-medium h-7'
+    'w-28 justify-center gap-2 py-1 text-xs font-medium h-7 sm:text-sm'
 
   if (normalized === 'active') {
     return (
@@ -115,10 +115,10 @@ export function UsersTable({
 
   return (
     <div className="overflow-x-auto rounded-xl border bg-card shadow-xs">
-      <Table className="text-[15px]">
+      <Table className="min-w-[640px] text-sm sm:text-[15px]">
         <TableHeader className="bg-muted/60">
           <TableRow>
-            <TableHead className="w-12 px-4 py-3.5">
+            <TableHead className="w-10 px-3 py-3 sm:w-12 sm:px-4 sm:py-3.5">
               <Checkbox
                 checked={allSelected}
                 indeterminate={someSelected}
@@ -127,16 +127,16 @@ export function UsersTable({
                 disabled={users.length === 0 || isLoading}
               />
             </TableHead>
-            <TableHead className="px-4 py-3.5">
+            <TableHead className="px-3 py-3 sm:px-4 sm:py-3.5">
               {renderSortHeader('Name', 'name')}
             </TableHead>
-            <TableHead className="px-4 py-3.5">
+            <TableHead className="px-3 py-3 sm:px-4 sm:py-3.5">
               {renderSortHeader('E-mail', 'email')}
             </TableHead>
-            <TableHead className="px-4 py-3.5">
+            <TableHead className="px-3 py-3 sm:px-4 sm:py-3.5">
               {renderSortHeader('Last login', 'last_login_at')}
             </TableHead>
-            <TableHead className="px-4 py-3.5">
+            <TableHead className="px-3 py-3 sm:px-4 sm:py-3.5">
               {renderSortHeader('Status', 'status')}
             </TableHead>
           </TableRow>
@@ -172,7 +172,7 @@ export function UsersTable({
                   className="cursor-pointer hover:bg-accent/50 active:bg-accent data-[state=selected]:bg-accent/70 data-[state=selected]:hover:bg-accent"
                 >
                   <TableCell
-                    className="px-4 py-4"
+                    className="px-3 py-3 sm:px-4 sm:py-4"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Checkbox
@@ -183,7 +183,7 @@ export function UsersTable({
                       aria-label={`Select ${user.email}`}
                     />
                   </TableCell>
-                  <TableCell className="px-4 py-4">
+                  <TableCell className="px-3 py-3 sm:px-4 sm:py-4">
                     <div
                       className={
                         isBlocked
@@ -198,13 +198,13 @@ export function UsersTable({
                         'N/A'}
                     </div>
                   </TableCell>
-                  <TableCell className="px-4 py-4 text-muted-foreground">
+                  <TableCell className="whitespace-nowrap px-3 py-3 text-muted-foreground sm:px-4 sm:py-4">
                     {user.email}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap px-4 py-4 text-muted-foreground tabular-nums">
+                  <TableCell className="whitespace-nowrap px-3 py-3 text-muted-foreground tabular-nums sm:px-4 sm:py-4">
                     {formatDate(user.lastLoginAt)}
                   </TableCell>
-                  <TableCell className="px-4 py-4">
+                  <TableCell className="px-3 py-3 sm:px-4 sm:py-4">
                     <StatusBadge status={user.status} />
                   </TableCell>
                 </TableRow>

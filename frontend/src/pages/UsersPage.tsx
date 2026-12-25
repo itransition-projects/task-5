@@ -150,26 +150,26 @@ export function UsersPage() {
   )
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <header className="border-b bg-card shadow-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3.5">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground sm:size-11">
               <Users className="size-5" />
             </div>
-            <div>
-              <h1 className="text-xl font-semibold leading-tight tracking-tight">
+            <div className="min-w-0">
+              <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">
                 User Management
               </h1>
               {currentUser && (
-                <p className="text-sm text-muted-foreground">
+                <p className="truncate text-xs text-muted-foreground sm:text-sm">
                   {currentUser.name} ({currentUser.email})
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:gap-2.5">
             {currentUser?.status.toLowerCase() === 'unverified' && (
               <ResendVerificationButton />
             )}
@@ -181,7 +181,7 @@ export function UsersPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-5 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-4 px-3 py-5 sm:space-y-5 sm:px-6 sm:py-8 lg:px-8">
         <UsersToolbar
           selectedCount={selectedIds.length}
           canBlock={blockableIds.length > 0}
