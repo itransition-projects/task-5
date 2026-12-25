@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+.idea/
+tests/
+**/appsettings.Development.json
+**/appsettings.Local.json
